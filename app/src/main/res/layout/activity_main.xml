@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- 1. ロゴ（筆記体風のTextView） -->
+    <TextView
+        android:id="@+id/tvLogo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:fontFamily="cursive"
+        android:text="Denstagram"
+        android:textColor="#000000"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 2. ストーリーズ（1組目） -->
+    <LinearLayout
+        android:id="@+id/llStory0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toStartOf="@+id/llStory1"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvLogo">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="ストーリーズ"
+            app:srcCompat="@drawable/ic_story_default"
+            app:tint="#BDBDBD" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="ストーリーズ"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- 2. ストーリーズ（2組目） -->
+    <LinearLayout
+        android:id="@+id/llStory1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toStartOf="@+id/llStory2"
+        app:layout_constraintStart_toEndOf="@+id/llStory0"
+        app:layout_constraintTop_toTopOf="@+id/llStory0">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="ユーザー1"
+            app:srcCompat="@drawable/ic_character" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="ユーザー1"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- 2. ストーリーズ（3組目） -->
+    <LinearLayout
+        android:id="@+id/llStory2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toStartOf="@+id/llStory3"
+        app:layout_constraintStart_toEndOf="@+id/llStory1"
+        app:layout_constraintTop_toTopOf="@+id/llStory0">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="ユーザー2"
+            app:srcCompat="@drawable/ic_character" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="ユーザー2"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- 2. ストーリーズ（4組目） -->
+    <LinearLayout
+        android:id="@+id/llStory3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/llStory2"
+        app:layout_constraintTop_toTopOf="@+id/llStory0">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="ユーザー3"
+            app:srcCompat="@drawable/ic_character" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="ユーザー3"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- 3. 投稿者アイコンと名前 -->
+    <ImageView
+        android:id="@+id/ivPostUser"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="投稿者アイコン"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/llStory0"
+        app:srcCompat="@drawable/ic_character" />
+
+    <TextView
+        android:id="@+id/tvPostUser"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="ユーザー1"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/ivPostUser"
+        app:layout_constraintStart_toEndOf="@+id/ivPostUser"
+        app:layout_constraintTop_toTopOf="@+id/ivPostUser" />
+
+    <!-- 4. 投稿写真エリア -->
+    <ImageView
+        android:id="@+id/ivPhoto"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="投稿写真"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toTopOf="@+id/ivHeart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ivPostUser"
+        app:srcCompat="@drawable/post_photo" />
+
+    <!-- 5. 下段アイコン（左寄せ3つ・右寄せ1つ） -->
+    <ImageView
+        android:id="@+id/ivHeart"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="いいね"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/ic_heart" />
+
+    <ImageView
+        android:id="@+id/ivComment"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="コメント"
+        app:layout_constraintBottom_toBottomOf="@+id/ivHeart"
+        app:layout_constraintStart_toEndOf="@+id/ivHeart"
+        app:layout_constraintTop_toTopOf="@+id/ivHeart"
+        app:srcCompat="@drawable/ic_comment" />
+
+    <ImageView
+        android:id="@+id/ivSend"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="シェア"
+        app:layout_constraintBottom_toBottomOf="@+id/ivHeart"
+        app:layout_constraintStart_toEndOf="@+id/ivComment"
+        app:layout_constraintTop_toTopOf="@+id/ivHeart"
+        app:srcCompat="@drawable/ic_send" />
+
+    <ImageView
+        android:id="@+id/ivBookmark"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="保存"
+        app:layout_constraintBottom_toBottomOf="@+id/ivHeart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/ivHeart"
+        app:srcCompat="@drawable/ic_bookmark" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
